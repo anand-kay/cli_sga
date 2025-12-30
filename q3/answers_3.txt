@@ -1,0 +1,92 @@
+1.
+Command: echo "This is some sample text" > sample_data.txt
+Output: Writes the given text to the specified file
+Explanation: Writes the given text to a file named sample_data.txt. If the file already exists, its contents are overwritten; otherwise, the file is created.
+
+
+2.
+Command: ln sample_data.txt sample_hard.txt
+Output: Creates a hard link named sample_hard.txt
+Explanation: Creates a hard link named sample_hard.txt that points to the same file data as sample_data.txt, so both filenames refer to the same content on disk.
+
+
+3.
+Command: ln -s sample_data.txt sample_soft.txt
+Output: Creates a symbolic (soft) link named sample_soft.txt
+Explanation: Creates a symbolic (soft) link named sample_soft.txt that points to sample_data.txt, acting as a reference to the original file rather than a duplicate.
+
+
+4.
+Command: ls -li sample_data.txt sample_hard.txt sample_soft.txt
+Output:
+6572741 -rw-rw-r-- 2 anand anand 25 Dec 30 15:42 sample_data.txt
+6572741 -rw-rw-r-- 2 anand anand 25 Dec 30 15:42 sample_hard.txt
+6573166 lrwxrwxrwx 1 anand anand 15 Dec 30 23:03 sample_soft.txt -> sample_data.txt
+Explanation: Displays detailed information for the listed files, including inode numbers, permissions, ownership, size, and timestamps.
+It allows us to see that the hard link shares the same inode as the original file, while the symbolic link has a different inode and points to the original file.
+
+
+5.
+Explanation: sample_data.txt and sample_hard.txt share the same inode. A hard link points to the same inode as the original file, so both filenames reference the same data on disk.
+
+
+6.
+Command: stat sample_data.txt
+Output:
+  File: sample_data.txt
+  Size: 25        	Blocks: 8          IO Block: 4096   regular file
+Device: 259,6	Inode: 6572741     Links: 2
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/   anand)   Gid: ( 1000/   anand)
+Access: 2025-12-30 15:42:51.301665300 +0530
+Modify: 2025-12-30 15:42:45.733564858 +0530
+Change: 2025-12-30 15:47:36.666853189 +0530
+ Birth: 2025-12-30 15:42:45.733564858 +0530
+Explanation: Displays detailed information about the file, including size, permissions, ownership, timestamps (access, modify, change), and inode number.
+
+
+7.
+Command: du -sh .
+Output: 12K	.
+Explanation: Displays the total disk space used by the current directory and all its contents in a human-readable format.
+
+
+8.
+Command: ls -lh
+Output:
+total 12K
+-rw-rw-r-- 1 anand anand 837 Dec 30 15:48 answers_3.txt
+-rw-rw-r-- 2 anand anand  25 Dec 30 15:42 sample_data.txt
+-rw-rw-r-- 2 anand anand  25 Dec 30 15:42 sample_hard.txt
+lrwxrwxrwx 1 anand anand  15 Dec 30 23:03 sample_soft.txt -> sample_data.txt
+Explanation: Lists files and directories with detailed information, showing sizes in a human-readable format.
+
+
+9.
+Command: rm sample_soft.txt
+Output: Deletes the file named sample_soft.txt
+Explanation: Deletes the file named sample_soft.txt; it is a symbolic link, only the link is removed and the original file remains unchanged.
+
+Command: cat sample_data.txt
+Output: This is some sample text
+Explanation: Displays the contents of the file sample_data.txt by printing its text to the terminal.
+
+
+10.
+Command: du -sh .
+Output: 12K	.
+Explanation: Shows the total disk space used by the current directory and all its contents in a summarized, human-readable format.
+
+Command: df -h
+Output:
+Filesystem      Size  Used Avail Use% Mounted on
+udev            7.5G     0  7.5G   0% /dev
+tmpfs           1.5G  1.8M  1.5G   1% /run
+/dev/nvme0n1p6  190G   35G  145G  20% /
+tmpfs           7.5G   55M  7.5G   1% /dev/shm
+efivarfs        256K   90K  162K  36% /sys/firmware/efi/efivars
+tmpfs           5.0M   20K  5.0M   1% /run/lock
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           7.5G   20M  7.5G   1% /tmp
+/dev/nvme0n1p1  256M   72M  185M  28% /boot/efi
+tmpfs           1.5G  124K  1.5G   1% /run/user/1000
+Explanation: Shows disk space usage for all mounted filesystems in a human-readable format, displaying sizes, used and available space, and usage percentages.

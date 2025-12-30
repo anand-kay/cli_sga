@@ -1,0 +1,67 @@
+1.
+Command: mkdir documents
+Output: Creates a new directory inside the current directory
+Explanation: Creates a new directory named documents in the current working directory.
+
+
+2.
+Command: cd documents
+Output: Changes the current working directory to documents
+Explanation: Changes the current working directory to the documents directory so we can work inside it.
+
+Command: touch plan.txt
+Output: Creates an empty file named plan.txt
+Explanation: Creates an empty file named plan.txt in the current directory (or updates its timestamp if it already exists).
+
+
+3.
+Command: none
+Output: Added sample text to plan.txt
+Explanation: Added sample text to plan.txt
+
+
+4.
+Command: ls -l plan.txt
+Output: -rw-rw-r-- 1 anand anand 574 Dec 30 15:02 plan.txt
+Explanation: Displays detailed information about the file, including permissions, owner, size, and last modification time.
+
+
+5.
+Command: cp plan.txt plan_copy.txt
+Output: Copies the file plan.txt to a new file named plan_copy.txt in the same directory.
+Explanation: Copies the file plan.txt to a new file named plan_copy.txt in the same directory.
+
+
+6.
+Command: mv documents project_documents
+Output: Renames the directory named documents to project_documents, changing its name.
+Explanation: Renames the directory named documents to project_documents, changing its name.
+
+
+7.
+Command: mkdir archive
+Output: Creates a new directory inside the current directory
+Explanation: Creates a new directory named archive in the current working directory.
+
+
+8.
+Command: mv plan_copy.txt archive/
+Output: Moves the file plan_copy.txt into the archive directory, keeping the same filename.
+Explanation: Moves the file plan_copy.txt into the archive directory, keeping the same filename.
+
+
+9.
+Command: ls -R ../project_documents
+Output:
+../project_documents:
+archive  plan.txt
+
+../project_documents/archive:
+plan_copy.txt
+Explanation: Recursively lists all files and subdirectories inside the project_documents directory located one level above the current directory.
+
+
+10.
+Command: realpath ../project_documents/archive/plan_copy.txt
+Output: Displays the absolute, fully resolved path to the specified file
+Explanation: Displays the absolute, fully resolved path to the specified file.

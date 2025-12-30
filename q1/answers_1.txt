@@ -1,0 +1,81 @@
+1.
+Command: whoami
+Output: anand
+Explanation: Displays the username of the currently logged-in user, showing which account is executing commands in the current session.
+
+Command: groups
+Output: anand cdrom floppy sudo audio dip video plugdev users netdev scanner bluetooth lpadmin
+Explanation: Shows all the user groups that the current user belongs to, which helps determine permissions and access rights on the system.
+
+
+2.
+Command: pwd
+Output: /home/anand/academics/command-line-interface/cli_sga/q1
+Explanation: Shows the full path of the current working directory we are in.
+
+Command: ls -l
+Output:
+total 4
+-rw-rw-r-- 1 anand anand    0 Dec 30 00:32 answers.txt
+drwxrwxr-x 2 anand anand 4096 Dec 30 00:32 screenshots
+Explanation: Displays a detailed listing of files and directories in the current folder, including permissions, ownership, size, and modification time.
+
+
+3.
+Command: echo "Linux user environment verified" > user_info.txt
+Output: Creates a text file named 'user_info.txt' with given contents.
+Explanation: Writes the specified text into the mentioned file, creating the file if it doesn’t exist or overwriting it if it does.
+
+
+4.
+Command: wc -m user_info.txt
+Output: 32 user_info.txt
+Explanation: Counts and displays the number of characters in the specified file.
+
+
+5.
+Command: man mkdir
+Output: Shows how to use the directory creation command and its options.
+Explanation: Opens the manual page that explains how to use the directory creation command and its options.
+Useful option: -p
+Explanation: Creates parent directories as needed and does not error if the directory already exists.
+
+
+6.
+Command: ls ~ --sort=name
+Output:
+academics   android-studio          Desktop     Downloads          gamma_12k.txt      Music      playground   Templates     Videos
+Android     AndroidStudioProjects   Documents  'dsa roadmap.png'   gnome-gamma-tool   Pictures   Public       tor-browser
+Explanation: Lists the contents of the home directory, sorted alphabetically by name.
+
+
+7.
+Command: grep "admin" log.txt
+Output: grep: log.txt: No such file or directory
+Explanation: Searches the file for lines containing the word “admin” and prints matching lines.
+
+
+8.
+Command: uname -r
+Output: 6.12.57+deb13-amd64
+Explanation: Displays the version of the currently running Linux kernel, useful for checking system details.
+
+
+9.
+Command: ping -c 4 www.google.com
+Output:
+PING www.google.com (2404:6800:4007:808::2004) 56 data bytes
+From 2401:4900:1cc4:6ed8:fac4:f3ff:fe5b:3560 icmp_seq=1 Destination unreachable: Address unreachable
+From 2401:4900:1cc4:6ed8:fac4:f3ff:fe5b:3560 icmp_seq=2 Destination unreachable: Address unreachable
+From 2401:4900:1cc4:6ed8:fac4:f3ff:fe5b:3560 icmp_seq=3 Destination unreachable: Address unreachable
+From 2401:4900:1cc4:6ed8:fac4:f3ff:fe5b:3560 icmp_seq=4 Destination unreachable: Address unreachable
+
+--- www.google.com ping statistics ---
+4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3004ms
+Explanation: Sends network test packets to the specified website to check connectivity and measure response time.
+
+
+10.
+Command: uptime
+Output: 01:16:50 up  1:02,  1 user,  load average: 0.81, 0.57, 0.57
+Explanation: Shows how long the system has been running along with number of users currently logged in and load averages.
